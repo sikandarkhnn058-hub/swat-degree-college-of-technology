@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swat Degree College of Technology — Student Enrollment Portal</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Configure Tailwind Font Family & Deep Navy / Gold Institutional Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f9',
+              100: '#dce5f2',
+              200: '#bccde6',
+              700: '#1e3a6e',
+              800: '#152b54',
+              900: '#0d1d3b',
+              950: '#081226',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-navy-800 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('enroll')">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 border border-gold-500/40 flex items-center justify-center text-gold-400 font-extrabold text-lg sm:text-xl shadow-md">
+            SD
+          </div>
+          <div>
+            <span class="font-extrabold text-sm sm:text-lg tracking-tight text-navy-950 block leading-tight">Swat Degree College of Technology</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-[11px] sm:text-xs text-slate-500 font-medium">Admissions & Enrollment Portal</span>
+              <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Admissions Open 2027
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex items-center gap-1.5 sm:gap-3">
+          <a
+            href="#programs-section"
+            onclick="switchView('enroll')"
+            class="hidden md:inline-block px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-all"
+          >
+            Programs
+          </a>
+          <button
+            id="nav-enroll-btn"
+            onclick="switchView('enroll')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-navy-900 text-white shadow-sm hover:bg-navy-800"
+          >
+            Enroll Now
+          </button>
+          <button
+            id="nav-status-btn"
+            onclick="switchView('status')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <span>Status & Records</span>
+            <span id="records-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">
+              1
+            </span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: HERO, PROGRAMS & MULTI-STEP ENROLLMENT FORM       -->
+  <!-- ========================================================= -->
+  <main id="view-enroll" class="pb-20">
+    
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900 text-white py-16 sm:py-24">
+      <!-- Decorative Background Blurs -->
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-navy-700/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-amber-200 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              Fall / Spring 2027 Session — Online Admissions Open
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              Advance Your Future at <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-400 to-amber-200">Swat Degree College of Technology</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Apply online in minutes for HEC-recognized BS degrees and technical diplomas. Built for hands-on engineering, software innovation, and career readiness in Swat and beyond.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#application-section" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition-all">
+                Start Enrollment
+              </a>
+              <a href="#programs-section" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all">
+                Browse Programs
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Stats Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+              <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Admissions Desk</p>
+                  <p class="text-lg font-bold text-white mt-0.5">2027 Intake Overview</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-gold-500/20 text-amber-300 text-xs font-bold border border-gold-400/30">
+                  Merit & Need Aid
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-navy-950/60 rounded-2xl p-4 border border-white/10">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-white">95%</p>
+                  <p class="text-xs text-slate-300 mt-1">Graduate Employability</p>
+                </div>
+                <div class="bg-navy-950/60 rounded-2xl p-4 border border-white/10">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-amber-300">15:1</p>
+                  <p class="text-xs text-slate-300 mt-1">Student-Faculty Ratio</p>
+                </div>
+                <div class="bg-navy-950/60 rounded-2xl p-4 border border-white/10">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-sky-300">Instant</p>
+                  <p class="text-xs text-slate-300 mt-1">SDCT Student ID Receipt</p>
+                </div>
+                <div class="bg-navy-950/60 rounded-2xl p-4 border border-white/10">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300">Modern</p>
+                  <p class="text-xs text-slate-300 mt-1">Computing & Tech Labs</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course / Program Selection Cards Section -->
+    <section id="programs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-gold-600 font-bold text-sm uppercase tracking-wider">Academic Catalog</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-950 mt-1">Programs at Swat Degree College of Technology</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Select any degree or diploma card below to pre-fill your enrollment application.</p>
+        </div>
+        <!-- Category Filter Pills -->
+        <div id="program-filters" class="flex flex-wrap gap-2">
+          <button onclick="filterPrograms('All')" data-filter="All" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition">All Programs</button>
+          <button onclick="filterPrograms('Computing & AI')" data-filter="Computing & AI" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Computing & AI</button>
+          <button onclick="filterPrograms('Engineering & DAE')" data-filter="Engineering & DAE" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Engineering & DAE</button>
+          <button onclick="filterPrograms('Associate Degrees')" data-filter="Associate Degrees" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Associate Degrees</button>
+        </div>
+      </div>
+
+      <!-- Programs Grid -->
+      <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Multi-Step Structured Enrollment Application Form -->
+    <section id="application-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/90 overflow-hidden">
+        
+        <!-- Form Header & Step Progress Indicator -->
+        <div class="bg-navy-950 text-white p-6 sm:p-8 border-b border-gold-500/30">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Swat Degree College of Technology</span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">Student Enrollment Application</h2>
+              <p class="text-slate-300 text-xs sm:text-sm mt-0.5">Complete all 5 steps below to generate your official SDCT Student ID.</p>
+            </div>
+            <span id="step-counter-badge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-navy-800 border border-gold-400/30 text-amber-300 text-xs font-bold">
+              Step 1 of 5
+            </span>
+          </div>
+
+          <!-- Visual Stepper -->
+          <div class="grid grid-cols-5 gap-2 sm:gap-3" id="stepper-bar">
+            <button type="button" onclick="goToStep(1)" class="step-tab text-left group focus:outline-none" data-step="1">
+              <div class="h-2 rounded-full bg-gold-400 transition-all duration-300 mb-2"></div>
+              <p class="text-xs font-semibold text-white truncate">1. Personal</p>
+            </button>
+            <button type="button" onclick="goToStep(2)" class="step-tab text-left group focus:outline-none" data-step="2">
+              <div class="h-2 rounded-full bg-navy-800 transition-all duration-300 mb-2"></div>
+              <p class="text-xs font-semibold text-slate-400 truncate">2. Academic</p>
+            </button>
+            <button type="button" onclick="goToStep(3)" class="step-tab text-left group focus:outline-none" data-step="3">
+              <div class="h-2 rounded-full bg-navy-800 transition-all duration-300 mb-2"></div>
+              <p class="text-xs font-semibold text-slate-400 truncate">3. Program</p>
+            </button>
+            <button type="button" onclick="goToStep(4)" class="step-tab text-left group focus:outline-none" data-step="4">
+              <div class="h-2 rounded-full bg-navy-800 transition-all duration-300 mb-2"></div>
+              <p class="text-xs font-semibold text-slate-400 truncate">4. Guardian & Docs</p>
+            </button>
+            <button type="button" onclick="goToStep(5)" class="step-tab text-left group focus:outline-none" data-step="5">
+              <div class="h-2 rounded-full bg-navy-800 transition-all duration-300 mb-2"></div>
+              <p class="text-xs font-semibold text-slate-400 truncate">5. Review</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Enrollment Form Body -->
+        <form id="enrollment-form" novalidate class="p-6 sm:p-10">
+          
+          <!-- STEP 1: PERSONAL DETAILS -->
+          <div id="step-1" class="form-step space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="text-lg font-bold text-navy-950">Personal Information</h3>
+              <p class="text-sm text-slate-500">Enter your legal name and contact details as shown on your CNIC / B-Form or Passport.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="firstName" class="block text-sm font-semibold text-slate-700 mb-1.5">First Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="firstName" name="firstName" placeholder="e.g., Hamad" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="lastName" class="block text-sm font-semibold text-slate-700 mb-1.5">Last Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="lastName" name="lastName" placeholder="e.g., Yousafzai" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address <span class="text-rose-500">*</span></label>
+                <input type="email" id="email" name="email" placeholder="hamad.yousafzai@example.com" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number <span class="text-rose-500">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+92 345 9012345" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="dob" class="block text-sm font-semibold text-slate-700 mb-1.5">Date of Birth <span class="text-rose-500">*</span></label>
+                <input type="date" id="dob" name="dob" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="gender" class="block text-sm font-semibold text-slate-700 mb-1.5">Gender <span class="text-rose-500">*</span></label>
+                <select id="gender" name="gender" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm">
+                  <option value="">Select gender...</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="address" class="block text-sm font-semibold text-slate-700 mb-1.5">Residential Address <span class="text-rose-500">*</span></label>
+              <input type="text" id="address" name="address" placeholder="Street / Mohallah, Kanju / Mingora, District Swat" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+              <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <!-- STEP 2: ACADEMIC BACKGROUND -->
+          <div id="step-2" class="form-step hidden space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="text-lg font-bold text-navy-950">Academic Background</h3>
+              <p class="text-sm text-slate-500">Provide details of your Matriculation / Intermediate (F.Sc / ICS) or previous qualification.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2">
+                <label for="prevInstitution" class="block text-sm font-semibold text-slate-700 mb-1.5">Previous School / College Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="prevInstitution" name="prevInstitution" placeholder="e.g., Govt. Jahanzeb College Swat / BISE Swat" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="educationLevel" class="block text-sm font-semibold text-slate-700 mb-1.5">Highest Qualification <span class="text-rose-500">*</span></label>
+                <select id="educationLevel" name="educationLevel" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm">
+                  <option value="">Select qualification...</option>
+                  <option value="Intermediate (F.Sc / ICS / FA)">Intermediate (F.Sc / ICS / FA)</option>
+                  <option value="Matriculation (SSC Science / Arts)">Matriculation (SSC Science / Arts)</option>
+                  <option value="DAE (Diploma of Associate Engineer)">DAE (Diploma of Associate Engineer)</option>
+                  <option value="A-Levels / Equivalent">A-Levels / Equivalent</option>
+                </select>
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="gradYear" class="block text-sm font-semibold text-slate-700 mb-1.5">Passing Year <span class="text-rose-500">*</span></label>
+                <input type="number" id="gradYear" name="gradYear" min="1990" max="2027" placeholder="2026" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="gpa" class="block text-sm font-semibold text-slate-700 mb-1.5">Marks Percentage or CGPA <span class="text-rose-500">*</span></label>
+                <input type="text" id="gpa" name="gpa" placeholder="e.g., 86% or 3.80 / 4.0" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="majorStream" class="block text-sm font-semibold text-slate-700 mb-1.5">Previous Academic Group</label>
+                <input type="text" id="majorStream" name="majorStream" placeholder="e.g., Pre-Engineering, ICS, Pre-Medical"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: PROGRAM & COURSE SELECTION -->
+          <div id="step-3" class="form-step hidden space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="text-lg font-bold text-navy-950">Program & Electives Selection</h3>
+              <p class="text-sm text-slate-500">Choose your target program at Swat Degree College of Technology and preferred shift.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2">
+                <label for="selectedProgram" class="block text-sm font-semibold text-slate-700 mb-1.5">Target Program <span class="text-rose-500">*</span></label>
+                <select id="selectedProgram" name="selectedProgram" required onchange="updateSelectedProgramSummary()"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm font-medium">
+                  <option value="">-- Select a Program --</option>
+                  <!-- Options synced with program catalog -->
+                </select>
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <!-- Dynamic Program Summary Box -->
+              <div id="program-preview-box" class="sm:col-span-2 hidden bg-navy-50/80 border border-navy-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span id="preview-prog-code" class="text-xs font-bold uppercase tracking-wider text-gold-600">BSCS-101</span>
+                  <h4 id="preview-prog-title" class="font-bold text-navy-950 text-base">BS Computer Science</h4>
+                  <p id="preview-prog-meta" class="text-xs text-slate-600 mt-0.5">4 Years • 132 Credit Hours</p>
+                </div>
+                <div class="sm:text-right">
+                  <span class="text-xs text-slate-500 block">Semester Fee</span>
+                  <span id="preview-prog-fee" class="text-lg font-extrabold text-navy-900">PKR 48,000 / sem</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="intakeTerm" class="block text-sm font-semibold text-slate-700 mb-1.5">Preferred Intake Session <span class="text-rose-500">*</span></label>
+                <select id="intakeTerm" name="intakeTerm" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm">
+                  <option value="Fall 2027 (September)">Fall 2027 (September)</option>
+                  <option value="Spring 2027 (February)">Spring 2027 (February)</option>
+                  <option value="Annual Diploma Session 2027">Annual Diploma Session 2027</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="studyMode" class="block text-sm font-semibold text-slate-700 mb-1.5">Campus Shift / Mode <span class="text-rose-500">*</span></label>
+                <select id="studyMode" name="studyMode" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm">
+                  <option value="Morning Campus Shift (8:30 AM - 2:00 PM)">Morning Campus Shift (8:30 AM - 2:00 PM)</option>
+                  <option value="Evening Campus Shift (2:30 PM - 7:30 PM)">Evening Campus Shift (2:30 PM - 7:30 PM)</option>
+                  <option value="Hybrid Lab & Online Track">Hybrid Lab & Online Track</option>
+                </select>
+              </div>
+
+              <!-- Optional Elective Courses Checkboxes -->
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Optional First-Semester Skill Electives</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" name="electives" value="Applied AI & Python Foundations" class="w-4 h-4 text-navy-900 rounded focus:ring-navy-700" />
+                    <span class="text-sm text-slate-700">Applied AI & Python Foundations</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" name="electives" value="Embedded Systems & IoT Lab" class="w-4 h-4 text-navy-900 rounded focus:ring-navy-700" />
+                    <span class="text-sm text-slate-700">Embedded Systems & IoT Lab</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" name="electives" value="Technical Communication & Leadership" class="w-4 h-4 text-navy-900 rounded focus:ring-navy-700" />
+                    <span class="text-sm text-slate-700">Technical Communication & Leadership</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" name="electives" value="Cloud DevOps & Linux Essentials" class="w-4 h-4 text-navy-900 rounded focus:ring-navy-700" />
+                    <span class="text-sm text-slate-700">Cloud DevOps & Linux Essentials</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: GUARDIAN INFO & DOCUMENT UPLOAD SIMULATION -->
+          <div id="step-4" class="form-step hidden space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="text-lg font-bold text-navy-950">Guardian Contact & Supporting Documents</h3>
+              <p class="text-sm text-slate-500">Provide a parent/guardian contact and attach your academic transcript & CNIC/B-Form.</p>
+            </div>
+
+            <!-- Guardian Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div>
+                <label for="guardianName" class="block text-sm font-semibold text-slate-700 mb-1.5">Father / Guardian Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="guardianName" name="guardianName" placeholder="e.g., Bakhtiar Khan" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label for="guardianRelation" class="block text-sm font-semibold text-slate-700 mb-1.5">Relationship <span class="text-rose-500">*</span></label>
+                <select id="guardianRelation" name="guardianRelation" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm">
+                  <option value="Father">Father</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Legal Guardian">Legal Guardian</option>
+                  <option value="Brother / Sister">Brother / Sister</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="guardianPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">Emergency Contact <span class="text-rose-500">*</span></label>
+                <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="+92 300 9876543" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 focus:border-navy-700 outline-none transition text-sm" />
+                <p class="error-msg text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <!-- Document Upload Simulation -->
+            <div class="pt-2 space-y-4">
+              <h4 class="text-sm font-bold text-slate-800">Document Upload (PDF, JPG, PNG — Instant Sample Attachment Available)</h4>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Transcript Dropzone -->
+                <div class="border-2 border-dashed border-slate-300 hover:border-navy-700 rounded-2xl p-5 text-center transition bg-slate-50/70">
+                  <input type="file" id="docTranscript" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleFileUpload(this, 'transcript')" />
+                  <div class="w-10 h-10 mx-auto rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-800">Academic DMC / Transcript <span class="text-rose-500">*</span></p>
+                  <p id="transcript-status" class="text-xs text-slate-500 mt-1">No file selected</p>
+                  <div class="mt-3 flex justify-center gap-2">
+                    <button type="button" onclick="document.getElementById('docTranscript').click()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                      Choose File
+                    </button>
+                    <button type="button" onclick="simulateQuickUpload('transcript')" class="px-3 py-1.5 rounded-lg bg-navy-50 text-navy-800 border border-navy-200 text-xs font-semibold hover:bg-navy-100 transition">
+                      Use Sample PDF
+                    </button>
+                  </div>
+                  <p id="transcript-error" class="text-xs text-rose-600 mt-2 hidden">Please upload or attach a sample transcript.</p>
+                </div>
+
+                <!-- Government ID Dropzone -->
+                <div class="border-2 border-dashed border-slate-300 hover:border-navy-700 rounded-2xl p-5 text-center transition bg-slate-50/70">
+                  <input type="file" id="docIdCard" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleFileUpload(this, 'idCard')" />
+                  <div class="w-10 h-10 mx-auto rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-800">CNIC / B-Form / Passport <span class="text-rose-500">*</span></p>
+                  <p id="idCard-status" class="text-xs text-slate-500 mt-1">No file selected</p>
+                  <div class="mt-3 flex justify-center gap-2">
+                    <button type="button" onclick="document.getElementById('docIdCard').click()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                      Choose File
+                    </button>
+                    <button type="button" onclick="simulateQuickUpload('idCard')" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">
+                      Use Sample ID
+                    </button>
+                  </div>
+                  <p id="idCard-error" class="text-xs text-rose-600 mt-2 hidden">Please upload or attach a sample ID document.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: REVIEW & SUBMIT -->
+          <div id="step-5" class="form-step hidden space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h3 class="text-lg font-bold text-navy-950">Review & Submit Application</h3>
+              <p class="text-sm text-slate-500">Please verify all your details before submitting your enrollment to Swat Degree College of Technology.</p>
+            </div>
+
+            <div id="review-summary-container" class="space-y-4 text-sm">
+              <!-- Dynamically rendered summary cards -->
+            </div>
+
+            <!-- Declaration Checkbox -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="declarationCheck" class="mt-1 w-4 h-4 text-navy-900 rounded focus:ring-navy-700" />
+                <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  I solemnly declare that all particulars and documents submitted in this application are true and accurate. I agree to abide by the rules, academic regulations, and code of conduct of <strong>Swat Degree College of Technology</strong>.
+                </span>
+              </label>
+              <p id="declaration-error" class="text-xs text-rose-600 mt-2 hidden">You must confirm the declaration before submitting.</p>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons Footer -->
+          <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between gap-4">
+            <button type="button" id="prev-btn" onclick="changeStep(-1)"
+              class="hidden px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+              &larr; Previous Step
+            </button>
+            <div class="ml-auto flex items-center gap-3">
+              <button type="button" id="next-btn" onclick="changeStep(1)"
+                class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-md transition">
+                Continue &rarr;
+              </button>
+              <button type="submit" id="submit-btn"
+                class="hidden px-7 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/25 transition flex items-center gap-2">
+                <span>Submit Enrollment Application</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: STATUS CHECKER & ADMIN ADMISSIONS RECORDS TAB     -->
+  <!-- ========================================================= -->
+  <section id="view-status" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-gold-600 font-bold text-sm uppercase tracking-wider">Swat Degree College of Technology</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-950 mt-1">Enrollment Status & Records Portal</h2>
+        <p class="text-slate-600 text-sm mt-1">Look up your admission status by Student ID or review and approve submitted applications.</p>
+      </div>
+      <button onclick="switchView('enroll')" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition">
+        + New Enrollment
+      </button>
+    </div>
+
+    <!-- Student ID Quick Lookup Card -->
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-8">
+      <h3 class="text-base font-bold text-navy-950 mb-3">Quick Application Status Lookup</h3>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="text" id="lookup-id-input" placeholder="Enter Student ID (e.g., SDCT-2027-4819)"
+          class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-700 outline-none text-sm font-mono uppercase" />
+        <button onclick="lookupStudentById()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition">
+          Check Status
+        </button>
+      </div>
+      <div id="lookup-result" class="hidden mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200"></div>
+    </div>
+
+    <!-- Admin / Submitted Enrollments Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-navy-950">Submitted Enrollment Applications</h3>
+          <p class="text-xs text-slate-500">Saved locally in your browser for Swat Degree College of Technology admissions review.</p>
+        </div>
+        <span id="total-apps-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-200">
+          1 Application
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <th class="py-3.5 px-6">Student ID</th>
+              <th class="py-3.5 px-6">Applicant Name</th>
+              <th class="py-3.5 px-6">Program</th>
+              <th class="py-3.5 px-6">Session & Shift</th>
+              <th class="py-3.5 px-6">Status</th>
+              <th class="py-3.5 px-6 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="enrollments-table-body" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE CONFIRMATION RECEIPT MODAL                    -->
+  <!-- ========================================================= -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+      <!-- Top Success Banner -->
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 p-6 sm:p-8 text-white text-center relative border-b-2 border-gold-400">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center mb-3">
+          <svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider text-gold-400 block">Swat Degree College of Technology</span>
+        <h3 class="text-2xl font-extrabold mt-0.5">Enrollment Confirmed!</h3>
+        <p class="text-slate-300 text-sm mt-1">Your application has been registered in our admissions portal.</p>
+      </div>
+
+      <!-- Receipt Details -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Generated Student ID Box -->
+        <div class="bg-navy-50/70 border border-navy-200 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block">Official SDCT Student ID</span>
+            <span id="modal-student-id" class="text-xl sm:text-2xl font-mono font-extrabold text-navy-900 tracking-wide">SDCT-2027-0000</span>
+          </div>
+          <button type="button" onclick="copyStudentId()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-800 transition shadow-sm">
+            Copy ID
+          </button>
+        </div>
+
+        <!-- Summary Grid -->
+        <div class="space-y-2.5 text-sm border-t border-b border-slate-100 py-4">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Institution:</span>
+            <span class="font-bold text-navy-900">Swat Degree College of Technology</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Applicant Name:</span>
+            <span id="modal-student-name" class="font-semibold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Enrolled Program:</span>
+            <span id="modal-program" class="font-semibold text-slate-900 text-right max-w-[60%]">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Session & Shift:</span>
+            <span id="modal-intake" class="font-semibold text-slate-900 text-right max-w-[60%]">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Submission Date:</span>
+            <span id="modal-date" class="font-semibold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Admission Status:</span>
+            <span id="modal-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Provisional Admit</span>
+          </div>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button type="button" onclick="downloadReceiptText()" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition text-center">
+            Download Receipt (.txt)
+          </button>
+          <button type="button" onclick="closeReceiptAndGoToRecords()" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition text-center shadow-md">
+            View in Status Portal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-navy-800 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="text-white font-bold">Swat Degree College of Technology</p>
+        <p class="text-xs text-slate-400 mt-0.5">&copy; 2027 Swat Degree College of Technology — Admissions & Registrar Office. All rights reserved.</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#programs-section" onclick="switchView('enroll')" class="hover:text-gold-400 transition">Programs</a>
+        <a href="#application-section" onclick="switchView('enroll')" class="hover:text-gold-400 transition">Enroll Now</a>
+        <button onclick="switchView('status')" class="hover:text-gold-400 transition">Status & Records</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & STATE MANAGEMENT                      -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'sdct_enrollment_records_v1';
+
+    // 1. Academic Programs Catalog Data for Swat Degree College of Technology
+    const PROGRAMS = [
+      {
+        id: 'BSCS-101',
+        title: 'BS Computer Science',
+        category: 'Computing & AI',
+        duration: '4 Years (8 Semesters)',
+        credits: '132 Credit Hours',
+        tuition: 'PKR 48,000 / sem',
+        badge: 'Most Popular',
+        description: 'Comprehensive study of algorithms, data structures, operating systems, full-stack development, and distributed computing.'
+      },
+      {
+        id: 'BSSE-102',
+        title: 'BS Software Engineering',
+        category: 'Computing & AI',
+        duration: '4 Years (8 Semesters)',
+        credits: '132 Credit Hours',
+        tuition: 'PKR 48,000 / sem',
+        badge: 'Industry Aligned',
+        description: 'Software architecture, agile engineering, quality assurance, DevOps automation, and enterprise application design.'
+      },
+      {
+        id: 'BSIT-103',
+        title: 'BS Information Technology',
+        category: 'Computing & AI',
+        duration: '4 Years (8 Semesters)',
+        credits: '130 Credit Hours',
+        tuition: 'PKR 45,000 / sem',
+        badge: 'Hands-On Labs',
+        description: 'Network administration, database management, cybersecurity fundamentals, and enterprise IT infrastructure.'
+      },
+      {
+        id: 'BSAI-104',
+        title: 'BS Artificial Intelligence',
+        category: 'Computing & AI',
+        duration: '4 Years (8 Semesters)',
+        credits: '132 Credit Hours',
+        tuition: 'PKR 52,000 / sem',
+        badge: 'High Demand',
+        description: 'Machine learning, deep neural networks, computer vision, natural language processing, and intelligent robotics.'
+      },
+      {
+        id: 'DAE-201',
+        title: 'DAE Electrical & Electronics',
+        category: 'Engineering & DAE',
+        duration: '3 Years (Annual)',
+        credits: 'Technical Board',
+        tuition: 'PKR 24,000 / yr',
+        badge: 'Practical Tech',
+        description: 'Power distribution, industrial automation, circuit design, PLC programming, and renewable solar systems.'
+      },
+      {
+        id: 'ADWC-301',
+        title: 'Associate Degree in Web & Cloud Technologies',
+        category: 'Associate Degrees',
+        duration: '2 Years (4 Semesters)',
+        credits: '68 Credit Hours',
+        tuition: 'PKR 36,000 / sem',
+        badge: 'Fast-Track',
+        description: 'Modern frontend/backend web frameworks, cloud deployment, REST APIs, and freelance/startup readiness.'
+      }
+    ];
+
+    // 2. Application State
+    let currentStep = 1;
+    const totalSteps = 5;
+    let selectedProgramId = '';
+    let uploadedDocs = {
+      transcript: null,
+      idCard: null
+    };
+    let latestReceipt = null;
+
+    // Default sample enrollment record for Swat Degree College of Technology
+    const DEFAULT_ENROLLMENTS = [
+      {
+        studentId: 'SDCT-2027-4819',
+        firstName: 'Zainab',
+        lastName: 'Khattak',
+        email: 'zainab.khattak@example.com',
+        phone: '+92 345 8923310',
+        dob: '2006-05-14',
+        gender: 'Female',
+        address: 'Kanju Township, District Swat',
+        prevInstitution: 'Govt. Girls Degree College Saidu Sharif Swat',
+        educationLevel: 'Intermediate (F.Sc / ICS / FA)',
+        gradYear: '2026',
+        gpa: '89% (A+)',
+        majorStream: 'ICS (Computer Science)',
+        programId: 'BSCS-101',
+        programTitle: 'BS Computer Science',
+        intakeTerm: 'Fall 2027 (September)',
+        studyMode: 'Morning Campus Shift (8:30 AM - 2:00 PM)',
+        electives: ['Applied AI & Python Foundations'],
+        guardianName: 'Tariq Khan Khattak',
+        guardianRelation: 'Father',
+        guardianPhone: '+92 300 8920011',
+        transcriptFile: 'Zainab_BISE_Swat_DMC.pdf',
+        idCardFile: 'CNIC_Verified.pdf',
+        status: 'Approved',
+        submittedAt: 'Dec 04, 2026'
+      }
+    ];
+
+    let submittedEnrollments = loadEnrollmentsFromStorage();
+
+    function loadEnrollmentsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn('Unable to read localStorage:', err);
+      }
+      return [...DEFAULT_ENROLLMENTS];
+    }
+
+    function saveEnrollmentsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(submittedEnrollments));
+      } catch (err) {
+        console.warn('Unable to write localStorage:', err);
+      }
+    }
+
+    // 3. Initialize Application on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPrograms('All');
+      populateProgramDropdown();
+      attachRealTimeValidation();
+      renderEnrollmentsTable();
+      updateRecordsBadge();
+    });
+
+    // 4. Render Program Cards
+    function renderPrograms(filterCategory) {
+      const grid = document.getElementById('programs-grid');
+      const filtered = filterCategory === 'All'
+        ? PROGRAMS
+        : PROGRAMS.filter(p => p.category === filterCategory);
+
+      grid.innerHTML = filtered.map(prog => {
+        const isSelected = selectedProgramId === prog.id;
+        return `
+          <div onclick="selectProgramFromCard('${prog.id}')"
+            class="group cursor-pointer rounded-3xl p-6 transition-all duration-200 border flex flex-col justify-between ${
+              isSelected
+                ? 'bg-navy-50/70 border-navy-900 ring-2 ring-navy-900 shadow-lg'
+                : 'bg-white border-slate-200 hover:border-navy-700 hover:shadow-md'
+            }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${prog.category}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70">${prog.badge}</span>
+              </div>
+              <p class="text-xs font-mono font-bold text-slate-400 mb-1">${prog.id}</p>
+              <h3 class="text-lg font-bold text-navy-950 group-hover:text-navy-700 transition">${prog.title}</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${prog.description}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-4">
+                <span>${prog.duration}</span>
+                <span class="font-bold text-navy-900">${prog.tuition}</span>
+              </div>
+              <button type="button"
+                class="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition ${
+                  isSelected
+                    ? 'bg-gold-500 text-navy-950'
+                    : 'bg-navy-900 text-white group-hover:bg-navy-800'
+                }">
+                ${isSelected ? '✓ Selected for Enrollment' : 'Select Program & Apply'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterPrograms(category) {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition';
+        } else {
+          btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+        }
+      });
+      renderPrograms(category);
+    }
+
+    function populateProgramDropdown() {
+      const select = document.getElementById('selectedProgram');
+      PROGRAMS.forEach(prog => {
+        const option = document.createElement('option');
+        option.value = prog.id;
+        option.textContent = `${prog.id} — ${prog.title} (${prog.tuition})`;
+        select.appendChild(option);
+      });
+    }
+
+    function selectProgramFromCard(progId) {
+      selectedProgramId = progId;
+      document.getElementById('selectedProgram').value = progId;
+      updateSelectedProgramSummary();
+      renderPrograms(document.querySelector('.filter-pill.bg-navy-900')?.dataset.filter || 'All');
+
+      const prog = PROGRAMS.find(p => p.id === progId);
+      showToast(`Selected "${prog.title}" — Swat Degree College of Technology`, 'info');
+
+      document.getElementById('application-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateSelectedProgramSummary() {
+      const select = document.getElementById('selectedProgram');
+      selectedProgramId = select.value;
+      const box = document.getElementById('program-preview-box');
+      const prog = PROGRAMS.find(p => p.id === selectedProgramId);
+
+      if (prog) {
+        box.classList.remove('hidden');
+        document.getElementById('preview-prog-code').textContent = `${prog.id} • ${prog.category}`;
+        document.getElementById('preview-prog-title').textContent = prog.title;
+        document.getElementById('preview-prog-meta').textContent = `${prog.duration} • ${prog.credits}`;
+        document.getElementById('preview-prog-fee').textContent = prog.tuition;
+        clearFieldError(select);
+      } else {
+        box.classList.add('hidden');
+      }
+      renderPrograms(document.querySelector('.filter-pill.bg-navy-900')?.dataset.filter || 'All');
+    }
+
+    // 5. Real-Time Form Validation
+    function attachRealTimeValidation() {
+      const inputs = document.querySelectorAll('#enrollment-form input[required], #enrollment-form select[required]');
+      inputs.forEach(input => {
+        input.addEventListener('input', () => validateField(input));
+        input.addEventListener('blur', () => validateField(input));
+      });
+    }
+
+    function validateField(field) {
+      const value = field.value.trim();
+      let errorMsg = '';
+
+      if (field.hasAttribute('required') && !value) {
+        errorMsg = 'This field is required.';
+      } else if (field.type === 'email' && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) errorMsg = 'Please enter a valid email address.';
+      } else if (field.type === 'tel' && value) {
+        const digits = value.replace(/\D/g, '');
+        if (digits.length < 7) errorMsg = 'Please enter a valid phone number (at least 7 digits).';
+      } else if (field.id === 'gradYear' && value) {
+        const yr = parseInt(value, 10);
+        if (yr < 1990 || yr > 2027) errorMsg = 'Enter a passing year between 1990 and 2027.';
+      } else if (field.id === 'dob' && value) {
+        const birthDate = new Date(value);
+        const age = (new Date() - birthDate) / (1000 * 60 * 60 * 24 * 365.25);
+        if (age < 15) errorMsg = 'Applicant must be at least 15 years old.';
+      }
+
+      if (errorMsg) {
+        showFieldError(field, errorMsg);
+        return false;
+      } else {
+        clearFieldError(field);
+        return true;
+      }
+    }
+
+    function showFieldError(field, message) {
+      field.classList.add('border-rose-500', 'bg-rose-50/30');
+      field.classList.remove('border-slate-300');
+      const errEl = field.parentElement.querySelector('.error-msg');
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function clearFieldError(field) {
+      field.classList.remove('border-rose-500', 'bg-rose-50/30');
+      field.classList.add('border-slate-300');
+      const errEl = field.parentElement.querySelector('.error-msg');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function validateStep(stepNumber) {
+      const stepEl = document.getElementById(`step-${stepNumber}`);
+      const requiredFields = stepEl.querySelectorAll('input[required], select[required]');
+      let isValid = true;
+
+      requiredFields.forEach(field => {
+        if (!validateField(field)) isValid = false;
+      });
+
+      if (stepNumber === 4) {
+        if (!uploadedDocs.transcript) {
+          document.getElementById('transcript-error').classList.remove('hidden');
+          isValid = false;
+        } else {
+          document.getElementById('transcript-error').classList.add('hidden');
+        }
+
+        if (!uploadedDocs.idCard) {
+          document.getElementById('idCard-error').classList.remove('hidden');
+          isValid = false;
+        } else {
+          document.getElementById('idCard-error').classList.add('hidden');
+        }
+      }
+
+      if (!isValid) {
+        showToast('Please complete all required fields highlighted in red.', 'error');
+      }
+      return isValid;
+    }
+
+    // 6. Multi-Step Navigation
+    function changeStep(direction) {
+      if (direction === 1 && !validateStep(currentStep)) {
+        return;
+      }
+      const targetStep = currentStep + direction;
+      if (targetStep >= 1 && targetStep <= totalSteps) {
+        goToStep(targetStep, true);
+      }
+    }
+
+    function goToStep(step, skipForwardCheck = false) {
+      if (!skipForwardCheck && step > currentStep) {
+        for (let s = currentStep; s < step; s++) {
+          if (!validateStep(s)) return;
+        }
+      }
+
+      currentStep = step;
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const panel = document.getElementById(`step-${i}`);
+        if (i === currentStep) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('step-counter-badge').textContent = `Step ${currentStep} of ${totalSteps}`;
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const s = parseInt(tab.dataset.step, 10);
+        const bar = tab.querySelector('div');
+        const label = tab.querySelector('p');
+        if (s < currentStep) {
+          bar.className = 'h-2 rounded-full bg-emerald-400 transition-all duration-300 mb-2';
+          label.className = 'text-xs font-semibold text-emerald-300 truncate';
+        } else if (s === currentStep) {
+          bar.className = 'h-2 rounded-full bg-gold-400 transition-all duration-300 mb-2';
+          label.className = 'text-xs font-semibold text-white truncate';
+        } else {
+          bar.className = 'h-2 rounded-full bg-navy-800 transition-all duration-300 mb-2';
+          label.className = 'text-xs font-semibold text-slate-400 truncate';
+        }
+      });
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const submitBtn = document.getElementById('submit-btn');
+
+      prevBtn.classList.toggle('hidden', currentStep === 1);
+      if (currentStep === totalSteps) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+        populateReviewSummary();
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+    }
+
+    // 7. Document Upload Simulation
+    function handleFileUpload(input, docType) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        uploadedDocs[docType] = file.name;
+        updateDocStatusUI(docType, file.name);
+      }
+    }
+
+    function simulateQuickUpload(docType) {
+      const sampleName = docType === 'transcript'
+        ? 'BISE_Swat_Academic_DMC_2026.pdf'
+        : 'Applicant_CNIC_BForm_Verified.pdf';
+      uploadedDocs[docType] = sampleName;
+      updateDocStatusUI(docType, sampleName);
+      showToast(`Attached sample file: ${sampleName}`, 'success');
+    }
+
+    function updateDocStatusUI(docType, fileName) {
+      const statusEl = document.getElementById(`${docType}-status`);
+      const errorEl = document.getElementById(`${docType}-error`);
+      statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">✓ ${fileName}</span>`;
+      errorEl.classList.add('hidden');
+    }
+
+    // 8. Populate Step 5 Review Summary
+    function populateReviewSummary() {
+      const prog = PROGRAMS.find(p => p.id === document.getElementById('selectedProgram').value);
+      const electives = Array.from(document.querySelectorAll('input[name="electives"]:checked')).map(cb => cb.value);
+
+      const container = document.getElementById('review-summary-container');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-navy-950 text-xs uppercase tracking-wider">1. Personal Details</h4>
+              <button type="button" onclick="goToStep(1)" class="text-xs text-navy-700 font-semibold hover:underline">Edit</button>
+            </div>
+            <p class="font-semibold text-slate-800">${escapeHtml(document.getElementById('firstName').value)} ${escapeHtml(document.getElementById('lastName').value)}</p>
+            <p class="text-slate-600 text-xs mt-1">${escapeHtml(document.getElementById('email').value)} • ${escapeHtml(document.getElementById('phone').value)}</p>
+            <p class="text-slate-600 text-xs mt-0.5">DOB: ${escapeHtml(document.getElementById('dob').value)} • ${escapeHtml(document.getElementById('gender').value)}</p>
+            <p class="text-slate-600 text-xs mt-0.5">${escapeHtml(document.getElementById('address').value)}</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-navy-950 text-xs uppercase tracking-wider">2. Academic History</h4>
+              <button type="button" onclick="goToStep(2)" class="text-xs text-navy-700 font-semibold hover:underline">Edit</button>
+            </div>
+            <p class="font-semibold text-slate-800">${escapeHtml(document.getElementById('prevInstitution').value)}</p>
+            <p class="text-slate-600 text-xs mt-1">${escapeHtml(document.getElementById('educationLevel').value)} (${escapeHtml(document.getElementById('gradYear').value)})</p>
+            <p class="text-slate-600 text-xs mt-0.5">Marks / CGPA: <span class="font-semibold">${escapeHtml(document.getElementById('gpa').value)}</span></p>
+          </div>
+
+          <div class="bg-navy-50/70 rounded-2xl p-4 border border-navy-200">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-navy-950 text-xs uppercase tracking-wider">3. Selected Program (SDCT)</h4>
+              <button type="button" onclick="goToStep(3)" class="text-xs text-navy-700 font-semibold hover:underline">Edit</button>
+            </div>
+            <p class="font-bold text-navy-950">${prog ? `${prog.id} — ${prog.title}` : 'Not selected'}</p>
+            <p class="text-slate-700 text-xs mt-1">${escapeHtml(document.getElementById('intakeTerm').value)} • ${escapeHtml(document.getElementById('studyMode').value)}</p>
+            <p class="text-slate-600 text-xs mt-1">Electives: ${electives.length ? electives.join(', ') : 'None selected'}</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-navy-950 text-xs uppercase tracking-wider">4. Guardian & Documents</h4>
+              <button type="button" onclick="goToStep(4)" class="text-xs text-navy-700 font-semibold hover:underline">Edit</button>
+            </div>
+            <p class="font-semibold text-slate-800">${escapeHtml(document.getElementById('guardianName').value)} (${escapeHtml(document.getElementById('guardianRelation').value)})</p>
+            <p class="text-slate-600 text-xs mt-0.5">Emergency: ${escapeHtml(document.getElementById('guardianPhone').value)}</p>
+            <p class="text-emerald-700 text-xs mt-1 font-medium">✓ ${escapeHtml(uploadedDocs.transcript || '')}</p>
+            <p class="text-emerald-700 text-xs font-medium">✓ ${escapeHtml(uploadedDocs.idCard || '')}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 9. Handle Final Form Submission & Generate Student ID (SDCT-2027-XXXX)
+    document.getElementById('enrollment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const decl = document.getElementById('declarationCheck');
+      const declErr = document.getElementById('declaration-error');
+      if (!decl.checked) {
+        declErr.classList.remove('hidden');
+        showToast('Please check the declaration box to submit.', 'error');
+        return;
+      }
+      declErr.classList.add('hidden');
+
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const studentId = `SDCT-2027-${randomDigits}`;
+      const prog = PROGRAMS.find(p => p.id === document.getElementById('selectedProgram').value);
+      const electives = Array.from(document.querySelectorAll('input[name="electives"]:checked')).map(cb => cb.value);
+
+      const newRecord = {
+        studentId,
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        address: document.getElementById('address').value.trim(),
+        prevInstitution: document.getElementById('prevInstitution').value.trim(),
+        educationLevel: document.getElementById('educationLevel').value,
+        gradYear: document.getElementById('gradYear').value,
+        gpa: document.getElementById('gpa').value.trim(),
+        majorStream: document.getElementById('majorStream').value.trim(),
+        programId: prog.id,
+        programTitle: prog.title,
+        intakeTerm: document.getElementById('intakeTerm').value,
+        studyMode: document.getElementById('studyMode').value,
+        electives,
+        guardianName: document.getElementById('guardianName').value.trim(),
+        guardianRelation: document.getElementById('guardianRelation').value,
+        guardianPhone: document.getElementById('guardianPhone').value.trim(),
+        transcriptFile: uploadedDocs.transcript,
+        idCardFile: uploadedDocs.idCard,
+        status: 'Provisional Admit',
+        submittedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+      };
+
+      submittedEnrollments.unshift(newRecord);
+      saveEnrollmentsToStorage();
+      latestReceipt = newRecord;
+
+      renderEnrollmentsTable();
+      updateRecordsBadge();
+      openReceiptModal(newRecord);
+
+      this.reset();
+      uploadedDocs = { transcript: null, idCard: null };
+      document.getElementById('transcript-status').textContent = 'No file selected';
+      document.getElementById('idCard-status').textContent = 'No file selected';
+      document.getElementById('program-preview-box').classList.add('hidden');
+      selectedProgramId = '';
+      renderPrograms('All');
+      goToStep(1, true);
+    });
+
+    // 10. Receipt Modal Controls
+    function openReceiptModal(record) {
+      document.getElementById('modal-student-id').textContent = record.studentId;
+      document.getElementById('modal-student-name').textContent = `${record.firstName} ${record.lastName}`;
+      document.getElementById('modal-program').textContent = `${record.programId} — ${record.programTitle}`;
+      document.getElementById('modal-intake').textContent = `${record.intakeTerm} (${record.studyMode})`;
+      document.getElementById('modal-date').textContent = record.submittedAt;
+
+      const statusPill = document.getElementById('modal-status-pill');
+      statusPill.textContent = record.status;
+      statusPill.className = record.status === 'Approved'
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptAndGoToRecords() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      switchView('status');
+    }
+
+    function copyStudentId() {
+      const idText = document.getElementById('modal-student-id').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = idText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied SDCT Student ID: ${idText}`, 'success');
+    }
+
+    function downloadReceiptText() {
+      if (!latestReceipt) return;
+      const r = latestReceipt;
+      const content = [
+        '==============================================================',
+        '     SWAT DEGREE COLLEGE OF TECHNOLOGY — ENROLLMENT RECEIPT   ',
+        '==============================================================',
+        `Institution      : Swat Degree College of Technology`,
+        `Student ID       : ${r.studentId}`,
+        `Applicant Name   : ${r.firstName} ${r.lastName}`,
+        `Email / Phone    : ${r.email} | ${r.phone}`,
+        `Program          : ${r.programId} - ${r.programTitle}`,
+        `Session & Shift  : ${r.intakeTerm} (${r.studyMode})`,
+        `Previous College : ${r.prevInstitution} (Marks/CGPA: ${r.gpa})`,
+        `Guardian         : ${r.guardianName} (${r.guardianPhone})`,
+        `Documents        : ${r.transcriptFile}, ${r.idCardFile}`,
+        `Admission Status : ${r.status}`,
+        `Submission Date  : ${r.submittedAt}`,
+        '==============================================================',
+        'Note: Present this Student ID at the Admissions Office, Swat ',
+        'Degree College of Technology for final document verification. ',
+        '=============================================================='
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${r.studentId}_SDCT_Enrollment_Receipt.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('SDCT Enrollment receipt downloaded.', 'success');
+    }
+
+    // 11. View Switching & Status / Admin Dashboard Logic
+    function switchView(viewName) {
+      const enrollView = document.getElementById('view-enroll');
+      const statusView = document.getElementById('view-status');
+      const navEnroll = document.getElementById('nav-enroll-btn');
+      const navStatus = document.getElementById('nav-status-btn');
+
+      if (viewName === 'enroll') {
+        enrollView.classList.remove('hidden');
+        statusView.classList.add('hidden');
+        navEnroll.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-navy-900 text-white shadow-sm hover:bg-navy-800';
+        navStatus.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-100 flex items-center gap-2';
+      } else {
+        enrollView.classList.add('hidden');
+        statusView.classList.remove('hidden');
+        navStatus.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-navy-900 text-white shadow-sm flex items-center gap-2';
+        navEnroll.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:bg-slate-100';
+        renderEnrollmentsTable();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateRecordsBadge() {
+      const count = submittedEnrollments.length;
+      document.getElementById('records-badge').textContent = count;
+      document.getElementById('total-apps-count').textContent = `${count} Application${count === 1 ? '' : 's'}`;
+    }
+
+    function renderEnrollmentsTable() {
+      const tbody = document.getElementById('enrollments-table-body');
+      tbody.innerHTML = submittedEnrollments.map((rec, index) => {
+        const badgeColor = rec.status === 'Approved'
+          ? 'bg-emerald-100 text-emerald-800'
+          : rec.status === 'Provisional Admit'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-sky-100 text-sky-800';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-6 font-mono font-bold text-navy-900 whitespace-nowrap">${escapeHtml(rec.studentId)}</td>
+            <td class="py-4 px-6">
+              <div class="font-semibold text-slate-900">${escapeHtml(rec.firstName)} ${escapeHtml(rec.lastName)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(rec.email)}</div>
+            </td>
+            <td class="py-4 px-6">
+              <div class="font-medium text-slate-800">${escapeHtml(rec.programTitle)}</div>
+              <div class="text-xs text-slate-500">Marks/CGPA: ${escapeHtml(rec.gpa)}</div>
+            </td>
+            <td class="py-4 px-6">
+              <div class="text-slate-800">${escapeHtml(rec.intakeTerm)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(rec.studyMode)}</div>
+            </td>
+            <td class="py-4 px-6 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${escapeHtml(rec.status)}</span>
+            </td>
+            <td class="py-4 px-6 text-right whitespace-nowrap space-x-2">
+              ${rec.status !== 'Approved' ? `
+                <button onclick="approveApplication(${index})" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition">
+                  Approve
+                </button>
+              ` : ''}
+              <button onclick="viewRecordReceipt(${index})" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">
+                Receipt
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function approveApplication(index) {
+      submittedEnrollments[index].status = 'Approved';
+      saveEnrollmentsToStorage();
+      renderEnrollmentsTable();
+      showToast(`SDCT Application ${submittedEnrollments[index].studentId} approved.`, 'success');
+    }
+
+    function viewRecordReceipt(index) {
+      latestReceipt = submittedEnrollments[index];
+      openReceiptModal(latestReceipt);
+    }
+
+    function lookupStudentById() {
+      const query = document.getElementById('lookup-id-input').value.trim().toUpperCase();
+      const resultBox = document.getElementById('lookup-result');
+      if (!query) {
+        showToast('Please enter a Student ID to search.', 'error');
+        return;
+      }
+
+      const found = submittedEnrollments.find(r => r.studentId.toUpperCase() === query);
+      resultBox.classList.remove('hidden');
+
+      if (found) {
+        resultBox.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-navy-900 text-base">${escapeHtml(found.studentId)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${escapeHtml(found.status)}</span>
+              </div>
+              <p class="font-bold text-slate-900 text-lg mt-1">${escapeHtml(found.firstName)} ${escapeHtml(found.lastName)}</p>
+              <p class="text-sm text-slate-600">Swat Degree College of Technology • ${escapeHtml(found.programTitle)} (${escapeHtml(found.intakeTerm)})</p>
+            </div>
+            <button onclick="openReceiptModal(submittedEnrollments.find(r => r.studentId === '${found.studentId}'))"
+              class="px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition self-start sm:self-center">
+              Open Official Receipt
+            </button>
+          </div>
+        `;
+      } else {
+        resultBox.innerHTML = `
+          <p class="text-sm text-rose-600 font-medium">No enrollment record found at Swat Degree College of Technology matching ID <span class="font-mono font-bold">${escapeHtml(query)}</span>. Try <span class="font-mono underline cursor-pointer" onclick="document.getElementById('lookup-id-input').value='${submittedEnrollments[0].studentId}';lookupStudentById()">${submittedEnrollments[0].studentId}</span>.</p>
+        `;
+      }
+    }
+
+    // 12. Utility: Custom Toast Banner & HTML Sanitizer
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'success'
+          ? 'bg-emerald-600 text-white'
+          : 'bg-navy-950 text-white border border-gold-400/30';
+
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
